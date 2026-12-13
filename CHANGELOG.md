@@ -3,6 +3,15 @@
 All Zana packages share one version number and are released together. A release that did
 not change this project is not listed.
 
+## 2.43.0 — unreleased
+
+### Added
+
+- A theme switch: the site follows the system setting, and the visitor can choose Light or Dark from the menu
+  (System, Light, Dark), kept in the browser. `public/assets/theme.js` applies a saved choice in `<head>`, before
+  the stylesheets, so the page never flashes the other theme; `public/assets/theme-switch.js` runs the menu (arrows,
+  Escape, a click outside) and keeps other tabs in step. Hidden without JavaScript. `tests/SiteTest.php` checks it.
+
 ## 2.42.1 — 2026-12-13
 
 ### Added

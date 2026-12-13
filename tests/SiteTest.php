@@ -53,6 +53,27 @@ final class SiteTest extends ApplicationTestCase
             ->assertSelector('link[rel=stylesheet][href^="/assets/tokens.css?v="] + link[rel=stylesheet][href^="/assets/site.css?v="]');   // the design tokens first (2.42)
     }
 
+    /**
+     * The theme switch (2.43, the UI/UX standard, section 6): the system setting by default, Light or Dark by choice.
+     * theme.js applies a saved choice in <head>, before the stylesheets and without defer, so the page never flashes
+     * the other theme; the switch, hidden without JavaScript, is a menu of three radio items.
+     */
+    public function testVisitorsCanChooseTheTheme(): void
+    {
+        $this->browser()->get('/en')
+            ->assertSelector('head > script[src^="/assets/theme.js?v="]:not([defer]):not([async]) + link[rel=stylesheet][href^="/assets/tokens.css?v="]')
+            ->assertSelector('head > script[src^="/assets/theme-switch.js?v="][defer]')
+            ->assertSelector('nav > .theme-switch[hidden] > button.theme-switch__button[aria-haspopup="menu"][aria-expanded="false"][aria-controls="theme-menu"]', 'Theme')
+            ->assertSelector('#theme-menu[role="menu"][hidden] > li:nth-child(1) > [role="menuitemradio"][data-theme-value="system"][aria-checked="true"]', 'System')
+            ->assertSelector('#theme-menu > li:nth-child(2) > [role="menuitemradio"][data-theme-value="light"][aria-checked="false"]', 'Light')
+            ->assertSelector('#theme-menu > li:nth-child(3) > [role="menuitemradio"][data-theme-value="dark"][aria-checked="false"]', 'Dark');
+        $this->browser()->get('/fr')->assertSelector('#theme-menu [data-theme-value="dark"]', 'Sombre');
+
+        $assets = dirname(__DIR__) . '/public/assets';
+        $this->assertStringContainsString("localStorage.getItem('theme')", (string) file_get_contents("{$assets}/theme.js"));
+        $this->assertStringContainsString("const KEY = 'theme';", (string) file_get_contents("{$assets}/theme-switch.js"), 'the switch saves under the key theme.js reads');
+    }
+
     public function testResponsesCarrySecurityHeaders(): void
     {
         $this->browser()->get('/en')
