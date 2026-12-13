@@ -3,6 +3,14 @@
 All Zana packages share one version number and are released together. A release that did
 not change this project is not listed.
 
+## 2.42.1 — 2026-12-13
+
+### Added
+
+- `tests/StylesTest.php` follows the UI/UX standard's new Decoration rule: it fails on a one-sided border wider than
+  1px, an inset shadow that draws a stripe, gradient text, and a gradient outside brand artwork (`.art`). It also
+  checks the `admin.css` that `make:crud` adds.
+
 ## 2.42.0 — 2026-12-13
 
 ### Added
