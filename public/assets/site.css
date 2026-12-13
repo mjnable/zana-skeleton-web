@@ -1,4 +1,19 @@
-:root { color-scheme: light dark; font-family: system-ui, sans-serif; line-height: 1.5; }
-body { max-width: 48rem; margin: 0 auto; padding: 1rem; }
-nav { display: flex; gap: 1rem; flex-wrap: wrap; }
+/* The website's styles, from the design tokens in tokens.css (loaded first): the Zana UI/UX standard. */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  max-width: var(--reading-width);
+  margin: 0 auto;
+  padding: var(--space-4);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: var(--weight-regular) var(--text-md) / var(--leading) var(--font-sans);
+}
+h1, h2, h3 { line-height: var(--leading-tight); font-weight: var(--weight-semibold); }
+h1 { font-size: var(--text-2xl); }
+h2 { font-size: var(--text-xl); }
+a { color: var(--color-accent); text-underline-offset: 2px; }
+a:hover { color: var(--color-accent-hover); }
+:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+nav { display: flex; gap: var(--space-4); flex-wrap: wrap; padding: var(--space-2) 0 var(--space-4); border-bottom: 1px solid var(--color-border); }
 nav .language { margin-left: auto; }
+main { padding-top: var(--space-6); }

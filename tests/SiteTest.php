@@ -48,7 +48,9 @@ final class SiteTest extends ApplicationTestCase
 
     public function testAssetsAreVersioned(): void
     {
-        $this->browser()->get('/en')->assertSelector('link[rel=stylesheet][href^="/assets/site.css?v="]');
+        $this->browser()->get('/en')
+            ->assertSelector('link[rel=stylesheet][href^="/assets/site.css?v="]')
+            ->assertSelector('link[rel=stylesheet][href^="/assets/tokens.css?v="] + link[rel=stylesheet][href^="/assets/site.css?v="]');   // the design tokens first (2.42)
     }
 
     public function testResponsesCarrySecurityHeaders(): void

@@ -3,6 +3,15 @@
 All Zana packages share one version number and are released together. A release that did
 not change this project is not listed.
 
+## 2.42.0 — unreleased
+
+### Added
+
+- The Zana UI/UX standard (FE-88): `AGENTS.md` has a User interface section linking the standard of the installed
+  version, and `tests/AgentsFileTest.php` checks it. `public/assets/tokens.css` holds the design tokens (colour roles
+  in light and dark, WCAG 2.2 AA; type, spacing, radii, motion); the layout loads it before `site.css`, which now
+  takes every value from it. `tests/StylesTest.php` keeps raw colours and other sites out of the stylesheets.
+
 ## 2.22.0 — 2026-11-14
 
 ### Added

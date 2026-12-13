@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <?= $meta ?>
+  <link rel="stylesheet" href="<?= $this->asset('assets/tokens.css') ?>">
   <link rel="stylesheet" href="<?= $this->asset('assets/site.css') ?>">
 </head>
 <body>
