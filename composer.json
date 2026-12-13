@@ -10,19 +10,19 @@
     ],
     "require": {
         "php": "^8.5",
-        "mj-zana/cache": "^2.44",
-        "mj-zana/console": "^2.44",
-        "mj-zana/core": "^2.44",
-        "mj-zana/http": "^2.44",
-        "mj-zana/logging": "^2.44",
-        "mj-zana/routing": "^2.44",
-        "mj-zana/security": "^2.44",
-        "mj-zana/translation": "^2.44",
-        "mj-zana/view": "^2.44"
+        "mj-zana/cache": "^2.45",
+        "mj-zana/console": "^2.45",
+        "mj-zana/core": "^2.45",
+        "mj-zana/http": "^2.45",
+        "mj-zana/logging": "^2.45",
+        "mj-zana/routing": "^2.45",
+        "mj-zana/security": "^2.45",
+        "mj-zana/translation": "^2.45",
+        "mj-zana/view": "^2.45"
     },
     "require-dev": {
-        "mj-zana/maker": "^2.44",
-        "mj-zana/testing": "^2.44",
+        "mj-zana/maker": "^2.45",
+        "mj-zana/testing": "^2.45",
         "phpunit/phpunit": "^11.5"
     },
     "suggest": {
