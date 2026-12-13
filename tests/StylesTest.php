@@ -30,4 +30,31 @@ final class StylesTest extends TestCase
             $this->assertSame([], array_values(array_diff(array_unique($used[1]), $defined[1])), basename($file) . ': every token used is in tokens.css');
         }
     }
+
+    /**
+     * The standard's decoration rule (section 8, Decoration): no accent stripe along one edge of a card, tile, alert
+     * or row, no glows and no gradient text. Show a state with a full border, a badge or a tint. A quote's rule and
+     * the strokes that draw a glyph in ::before or ::after are not stripes; brand artwork (.art) may have a gradient.
+     */
+    public function testNoDecorationWithoutMeaning(): void
+    {
+        foreach (glob(dirname(__DIR__) . '/public/assets/*.css') ?: [] as $file) {
+            $name = basename($file);
+            preg_match_all('/([^{}]+)\{([^{}]*)\}/', (string) file_get_contents($file), $rules, PREG_SET_ORDER);
+            foreach ($rules as [, $selector, $body]) {
+                $selector = trim((string) preg_replace('#/\*.*?\*/|@media[^{]*$#s', '', $selector));
+                $drawn = str_contains($selector, '::before') || str_contains($selector, '::after') || str_contains($selector, 'blockquote');
+                if (!$drawn && preg_match('/border-(?:left|right|top|bottom|inline-start|inline-end|block-start|block-end)(?:-width)?:\s*(?:[2-9]|\d{2,})px/', $body) === 1) {
+                    $this->fail("{$name}: {$selector} has a one-sided border wider than 1px");
+                }
+                if (preg_match('/inset\s+(-?\d+)(?:px)?\s+(-?\d+)(?:px)?\s+0(?:px)?(?!\s*-?\d)/', $body, $inset) === 1 && ($inset[1] !== '0' || $inset[2] !== '0')) {
+                    $this->fail("{$name}: {$selector} draws a stripe with an inset shadow");
+                }
+                $this->assertDoesNotMatchRegularExpression('/background-clip:\s*text/', $body, "{$name}: {$selector} has gradient text");
+                if (!str_starts_with($selector, '.art')) {
+                    $this->assertDoesNotMatchRegularExpression('/gradient\(/', $body, "{$name}: {$selector} has a gradient; only brand artwork (.art) has one");
+                }
+            }
+        }
+    }
 }
